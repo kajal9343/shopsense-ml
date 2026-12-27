@@ -231,7 +231,6 @@ Open your browser at **[http://127.0.0.1:8000](http://127.0.0.1:8000)** to acces
 
 ---
 
-
 ## 👥 Contributors & Academic Attribution
 Developed as an Advanced E-Commerce Machine Learning & Revenue Optimization Capstone System.
 * **Project Name:** ShopSense — Beyond the Purchase

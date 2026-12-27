@@ -18,10 +18,11 @@ for p in [DATA_DIR, MODELS_DIR, REPORTS_DIR, FIGURES_DIR]:
     p.mkdir(parents=True, exist_ok=True)
 
 # Logger setup
-def get_logger(name: str = "ShopSense") -> logging.Logger:
+def get_logger(name: str = "ShopSense", log_file: str = None, log_level: str = "INFO") -> logging.Logger:
     logger = logging.getLogger(name)
+    level = getattr(logging, log_level.upper(), logging.INFO) if isinstance(log_level, str) else log_level
+    logger.setLevel(level)
     if not logger.handlers:
-        logger.setLevel(logging.INFO)
         formatter = logging.Formatter(
             "[%(asctime)s] [%(levelname)s] [%(name)s]: %(message)s",
             datefmt="%Y-%m-%d %H:%M:%S"
@@ -29,6 +30,14 @@ def get_logger(name: str = "ShopSense") -> logging.Logger:
         ch = logging.StreamHandler()
         ch.setFormatter(formatter)
         logger.addHandler(ch)
+
+        if log_file:
+            log_path = Path(log_file)
+            if not log_path.is_absolute():
+                log_path = REPORTS_DIR / log_file
+            fh = logging.FileHandler(log_path, encoding="utf-8")
+            fh.setFormatter(formatter)
+            logger.addHandler(fh)
     return logger
 
 logger = get_logger()

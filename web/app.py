@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 import joblib
 import pandas as pd
@@ -10,6 +11,11 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 from typing import Optional
+
+# Ensure project root is on sys.path when running web/app.py directly
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from src.utils import DATA_DIR, MODELS_DIR, REPORTS_DIR, FIGURES_DIR, load_json, load_model
 from src.optimizer import QuadGoalOptimizer
@@ -224,3 +230,10 @@ async def get_sample_customers():
         samples.append({"customer_id": cid, "persona": persona})
     return JSONResponse(content=samples)
 
+
+if __name__ == "__main__":
+    import uvicorn
+
+    host = os.environ.get("HOST", "127.0.0.1")
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host=host, port=port, reload=False)
